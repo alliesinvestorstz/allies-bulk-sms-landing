@@ -31,7 +31,7 @@
       --whatsapp: #16a34a;
       --whatsapp-hover: #15803d;
 
-      --grid-line: rgba(15, 23, 42, 0.045);
+      --grid-line: rgba(15, 23, 42, 0.05);
       --hero-glow: radial-gradient(ellipse 65% 55% at 50% -10%, rgba(29, 78, 216, 0.14), transparent);
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
       --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08);
@@ -43,6 +43,7 @@
       --code-bg: #0f172a;
       --code-text: #e2e8f0;
       --backdrop: rgba(9, 9, 11, 0.45);
+      --glass-bg: rgba(255, 255, 255, 0.88);
     }
 
     /* ===== DARK THEME (BLACK + BLUE ACCENT) ===== */
@@ -65,8 +66,8 @@
       --whatsapp: #22c55e;
       --whatsapp-hover: #16a34a;
 
-      --grid-line: rgba(255, 255, 255, 0.045);
-      --hero-glow: radial-gradient(ellipse 65% 55% at 50% -10%, rgba(59, 130, 246, 0.22), transparent);
+      --grid-line: rgba(255, 255, 255, 0.055);
+      --hero-glow: radial-gradient(ellipse 65% 55% at 50% -10%, rgba(59, 130, 246, 0.24), transparent);
       --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.45);
       --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.6);
@@ -77,6 +78,7 @@
       --code-bg: #121216;
       --code-text: #e4e4e7;
       --backdrop: rgba(0, 0, 0, 0.65);
+      --glass-bg: rgba(18, 18, 22, 0.88);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -208,12 +210,7 @@
       gap: 16px;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .brand-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     .brand {
       display: inline-flex;
@@ -390,18 +387,95 @@
     .mobile-drawer-actions { display: flex; gap: 10px; margin-top: 16px; }
     .mobile-drawer-actions .btn { flex: 1; }
 
-    /* ===== HERO ===== */
+    /* ===== HERO WITH 3D BACKGROUND ===== */
     .hero {
-      padding: 68px 0 76px;
-      background-image:
-        var(--hero-glow),
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 100% 100%, 44px 44px, 44px 44px;
+      position: relative;
+      overflow: hidden;
+      padding: 72px 0 82px;
+      background-image: var(--hero-glow);
       border-bottom: 1px solid var(--border);
     }
 
-    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 44px; align-items: start; }
+    .hero-bg-3d {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hero-grid-3d {
+      position: absolute;
+      left: -20%;
+      right: -20%;
+      bottom: -45%;
+      height: 110%;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform: perspective(600px) rotateX(62deg);
+      transform-origin: center top;
+      animation: gridDrift 14s linear infinite;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0.1) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0.1) 100%);
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.4;
+      animation: orbFloat 10s ease-in-out infinite alternate;
+    }
+
+    .hero-orb-1 { width: 340px; height: 340px; top: -90px; right: 6%; background: var(--accent); }
+    .hero-orb-2 { width: 240px; height: 240px; bottom: -40px; left: 4%; background: #22c55e; opacity: 0.16; animation-duration: 13s; }
+
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to { background-position: 0 48px; }
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-24px, 28px, 0) scale(1.08); }
+    }
+
+    @keyframes floatBobA {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+      50% { transform: translate3d(0, -10px, 0) rotate(1.5deg); }
+    }
+
+    @keyframes floatBobB {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(2deg); }
+      50% { transform: translate3d(0, 9px, 0) rotate(-1.5deg); }
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-18deg); }
+      70% { transform: rotate(8deg); }
+    }
+
+    @keyframes pulseWave {
+      0%, 100% { opacity: 0.25; transform: scale(0.96); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 44px;
+      align-items: start;
+    }
 
     .pill {
       display: inline-flex;
@@ -428,10 +502,109 @@
     .metric strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.32rem; font-weight: 800; color: var(--accent); }
     .metric span { font-size: 0.82rem; color: var(--text-muted); }
 
+    /* ===== MOBILE 3D ACTION STRIP (HIDDEN ON DESKTOP) ===== */
+    .mobile-3d-strip {
+      display: none;
+      margin-top: 24px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
     .hero-right { display: flex; flex-direction: column; gap: 16px; }
 
-    /* ===== LIVE SMS PREVIEW CARD ===== */
-    .preview-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; }
+    /* ===== 3D STAGE & CHARACTER / BUBBLE CLIP-ARTS ===== */
+    .stage-3d {
+      position: relative;
+      perspective: 1200px;
+      padding: 10px 0;
+    }
+
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
+    .clip-3d {
+      position: absolute;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 16px 26px rgba(15, 23, 42, 0.22));
+    }
+
+    .clip-character {
+      width: 128px;
+      height: auto;
+      bottom: -24px;
+      left: -46px;
+      animation: floatBobB 4.8s ease-in-out infinite;
+    }
+
+    .clip-character .wave-hand {
+      transform-origin: 76px 96px;
+      animation: waveArm 2.4s ease-in-out infinite;
+    }
+
+    .clip-character .signal-arc {
+      transform-origin: 102px 62px;
+      animation: pulseWave 2.4s ease-in-out infinite;
+    }
+
+    .clip-bubble-top {
+      width: 158px;
+      height: auto;
+      top: -24px;
+      right: -28px;
+      animation: floatBobA 4.4s ease-in-out infinite;
+    }
+
+    .clip-bubble-top .typing-dot,
+    .mobile-3d-strip .typing-dot {
+      animation: dotBounce 1.2s ease-in-out infinite;
+    }
+    .clip-bubble-top .typing-dot:nth-child(2),
+    .mobile-3d-strip .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .clip-bubble-top .typing-dot:nth-child(3),
+    .mobile-3d-strip .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+    .clip-csv-chip {
+      position: absolute;
+      top: 42%;
+      right: -34px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+      animation: floatBobB 5.4s ease-in-out infinite;
+    }
+
+    .clip-csv-chip strong { display: block; font-size: 0.78rem; line-height: 1.1; }
+    .clip-csv-chip span { display: block; font-size: 0.68rem; color: var(--text-muted); }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+
     .preview-top { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-muted); }
     .window-dots { display: flex; gap: 6px; }
     .window-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); display: block; }
@@ -575,10 +748,12 @@
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .nav-menu { display: none; }
       .menu-toggle { display: flex; }
+      .clip-3d, .clip-csv-chip { display: none; }
     }
     @media (max-width: 920px) {
       .hero-grid, .grid-3, .industry-panel, .api-grid, .calc-results, .collage-grid { grid-template-columns: 1fr; }
       .calc-action { justify-content: flex-start; }
+      .mobile-3d-strip { display: flex; }
     }
     @media (max-width: 640px) { .grid-4 { grid-template-columns: 1fr; } }
     @media (max-width: 520px) {
@@ -588,6 +763,10 @@
       .nav-actions .btn-outline { display: none; }
       .whatsapp-label { display: none; }
       .whatsapp-float { width: 56px; height: 56px; padding: 0; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-grid-3d, .hero-orb, .clip-3d, .clip-csv-chip, .wave-hand, .signal-arc, .typing-dot { animation: none; }
+      .tilt-card { transform: none !important; transition: none; }
     }
   </style>
 </head>
@@ -607,7 +786,7 @@
           <span class="logo-wrap" id="logoWrap">
             <img src="./assets/logo.png" alt="" onerror="document.getElementById('logoWrap').style.display='none';" />
           </span>
-          <span>ALLIES INVESTORS TANZANIA</span>
+          <span>ALLIES INVESTORS</span>
         </a>
       </div>
 
@@ -678,7 +857,7 @@
         <span class="logo-wrap" id="drawerLogoWrap">
           <img src="./assets/logo.png" alt="" onerror="document.getElementById('drawerLogoWrap').style.display='none';" />
         </span>
-        <span>ALLIES INVESTORS TANZANIA</span>
+        <span>ALLIES INVESTORS</span>
       </a>
       <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Close navigation menu">&times;</button>
     </div>
@@ -721,7 +900,13 @@
   </aside>
 
   <!-- Hero -->
-  <section class="hero">
+  <section class="hero" id="heroSection">
+    <div class="hero-bg-3d" aria-hidden="true">
+      <div class="hero-grid-3d"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+    </div>
+
     <div class="container hero-grid">
       <div>
         <div class="pill">
@@ -742,34 +927,119 @@
           <div class="metric"><strong>99.4%</strong><span>Delivery Rate</span></div>
           <div class="metric"><strong>2018</strong><span>Trusted Since</span></div>
         </div>
+
+        <!-- Mobile-friendly 3D Character & SMS Bubble Strip -->
+        <div class="mobile-3d-strip" aria-hidden="true">
+          <svg width="64" height="72" viewBox="0 0 128 148" fill="none">
+            <ellipse cx="62" cy="138" rx="34" ry="7" fill="rgba(29,78,216,0.22)"/>
+            <rect x="44" y="84" width="38" height="44" rx="16" fill="#1d4ed8"/>
+            <rect x="48" y="88" width="22" height="34" rx="12" fill="#3b82f6"/>
+            <circle cx="63" cy="54" r="24" fill="#f5c6a5"/>
+            <path d="M40 50C40 34 52 26 65 26C78 26 87 35 87 48C76 44 58 43 40 50Z" fill="#0f172a"/>
+            <circle cx="56" cy="56" r="3" fill="#0f172a"/>
+            <circle cx="72" cy="56" r="3" fill="#0f172a"/>
+            <path d="M58 66C61 70 67 70 70 66" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+            <g class="wave-hand">
+              <path d="M80 94L106 72" stroke="#1d4ed8" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="110" cy="68" r="8" fill="#f5c6a5"/>
+            </g>
+          </svg>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.84rem; font-weight:800;">Instant Multi-Network Dispatch</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">3D SMS queue active across +255 carriers</div>
+          </div>
+          <svg width="74" height="52" viewBox="0 0 160 110" fill="none">
+            <path d="M16 18C16 10 22 4 30 4H134C142 4 148 10 148 18V72C148 80 142 86 134 86H52L28 104V86H30C22 86 16 80 16 72V18Z" fill="#1d4ed8"/>
+            <circle class="typing-dot" cx="56" cy="45" r="8" fill="#ffffff"/>
+            <circle class="typing-dot" cx="82" cy="45" r="8" fill="#bfdbfe"/>
+            <circle class="typing-dot" cx="108" cy="45" r="8" fill="#ffffff"/>
+          </svg>
+        </div>
       </div>
 
       <div class="hero-right">
-        <!-- Interactive Live SMS Preview -->
-        <div class="preview-card">
-          <div class="preview-top">
-            <span>LIVE SMS COMPOSER</span>
-            <div class="window-dots"><i></i><i></i><i></i></div>
-          </div>
-          <div class="preview-body">
-            <label class="field-label" for="senderInput">Sender Name</label>
-            <input id="senderInput" class="field-input" type="text" value="ALLIES INV" maxlength="11" />
+        <!-- 3D Tilt Stage with Character Figurine & SMS Bubbles -->
+        <div class="stage-3d" id="stage3d">
+          <div class="tilt-card" id="tiltCard">
+            <!-- Floating 3D SMS Bubble Clip-Art (Top Right) -->
+            <svg class="clip-3d clip-bubble-top" viewBox="0 0 190 132" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="bubbleGrad" x1="0" y1="0" x2="190" y2="132" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#1d4ed8"/>
+                </linearGradient>
+              </defs>
+              <path d="M16 20C16 10 24 2 34 2H164C174 2 182 10 182 20V82C182 92 174 100 164 100H62L32 124V100H34C24 100 16 92 16 82V20Z" fill="url(#bubbleGrad)"/>
+              <path d="M24 14C24 10 27 8 31 8H160" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+              <circle class="typing-dot" cx="67" cy="52" r="8.5" fill="#ffffff"/>
+              <circle class="typing-dot" cx="99" cy="52" r="8.5" fill="#dbeafe"/>
+              <circle class="typing-dot" cx="131" cy="52" r="8.5" fill="#ffffff"/>
+            </svg>
 
-            <label class="field-label" for="messageInput">Message Content (Try typing)</label>
-            <textarea id="messageInput" class="field-textarea">You're welcome to Allies Investors Tanzania</textarea>
+            <!-- Floating 3D Dispatcher Toy / Person Clip-Art (Bottom Left) -->
+            <svg class="clip-3d clip-character" viewBox="0 0 140 164" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="toyBody" x1="36" y1="86" x2="102" y2="146" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="64" cy="152" rx="38" ry="8" fill="rgba(15,23,42,0.22)"/>
+              <rect x="44" y="92" width="44" height="50" rx="18" fill="url(#toyBody)"/>
+              <rect x="52" y="106" width="28" height="16" rx="6" fill="#eff6ff"/>
+              <circle cx="66" cy="114" r="3" fill="#1d4ed8"/>
+              <line x1="73" y1="114" x2="76" y2="114" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="66" cy="56" r="27" fill="#f5c6a5"/>
+              <path d="M39 52C39 33 52 24 68 24C84 24 94 35 94 50C80 45 58 44 39 52Z" fill="#0f172a"/>
+              <circle cx="58" cy="58" r="3.4" fill="#0f172a"/>
+              <circle cx="76" cy="58" r="3.4" fill="#0f172a"/>
+              <path d="M60 69C64 74 70 74 74 69" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+              <g class="wave-hand">
+                <path d="M84 102L114 74" stroke="#2563eb" stroke-width="13" stroke-linecap="round"/>
+                <circle cx="118" cy="70" r="9" fill="#f5c6a5"/>
+              </g>
+              <g class="signal-arc">
+                <path d="M116 42C125 47 130 56 130 66" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                <path d="M124 32C136 40 142 52 142 66" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
 
-            <div class="field-meta">
-              <span id="smsCount">1 SMS Credit (160 chars/SMS)</span>
-              <span id="charCount">43 chars</span>
+            <!-- Floating 3D CSV / API Action Chip -->
+            <div class="clip-csv-chip" aria-hidden="true">
+              <span style="width:28px;height:28px;border-radius:8px;background:rgba(22,163,74,0.14);color:var(--green);display:grid;place-items:center;font-weight:800;">&#8679;</span>
+              <div>
+                <strong>CSV + API Sync</strong>
+                <span>Zero duplicates</span>
+              </div>
             </div>
 
-            <div class="phone-frame">
-              <div class="phone-head">
-                <div class="phone-avatar" id="avatarText">AI</div>
-                <span id="previewSender">ALLIES INV</span>
+            <!-- Interactive Live SMS Preview -->
+            <div class="preview-card">
+              <div class="preview-top">
+                <span>LIVE SMS COMPOSER</span>
+                <div class="window-dots"><i></i><i></i><i></i></div>
               </div>
-              <div class="sms-bubble" id="previewBubble">
-                You're welcome to Allies Investors Tanzania
+              <div class="preview-body">
+                <label class="field-label" for="senderInput">Sender Name</label>
+                <input id="senderInput" class="field-input" type="text" value="ALLIES INV" maxlength="11" />
+
+                <label class="field-label" for="messageInput">Message Content (Try typing)</label>
+                <textarea id="messageInput" class="field-textarea">You're welcome to Allies Investors Tanzania</textarea>
+
+                <div class="field-meta">
+                  <span id="smsCount">1 SMS Credit (160 chars/SMS)</span>
+                  <span id="charCount">43 chars</span>
+                </div>
+
+                <div class="phone-frame">
+                  <div class="phone-head">
+                    <div class="phone-avatar" id="avatarText">AI</div>
+                    <span id="previewSender">ALLIES INV</span>
+                  </div>
+                  <div class="sms-bubble" id="previewBubble">
+                    You're welcome to Allies Investors Tanzania
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1142,6 +1412,23 @@
     window.addEventListener('resize', () => {
       if (window.innerWidth > 1120) setMobileDrawer(false);
     });
+
+    // 3D Hero Tilt Effect (Desktop pointer devices)
+    const heroSection = document.getElementById('heroSection');
+    const tiltCard = document.getElementById('tiltCard');
+    if (heroSection && tiltCard && window.matchMedia('(pointer: fine)').matches) {
+      heroSection.addEventListener('mousemove', e => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = x * 7;
+        const rotateX = -y * 6;
+        tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      });
+      heroSection.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
 
     // Theme Switcher
     const html = document.documentElement;
