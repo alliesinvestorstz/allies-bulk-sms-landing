@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Allies Investors Tanzania — Bulk SMS Platform</title>
+  <meta name="description" content="Trusted, fast, and affordable Bulk SMS platform by Allies Investors Tanzania. Send Quick SMS, Group SMS, File SMS, API alerts, and Broadcasts with live mobile preview." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== LIGHT THEME (WHITE + BLUE ACCENT) ===== */
+    :root,
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --surface: #ffffff;
+      --surface-elevated: #f1f5f9;
+      --text: #09090b;
+      --text-muted: #52525b;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --header-bg: rgba(255, 255, 255, 0.92);
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --green: #16a34a;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --hero-glow: radial-gradient(ellipse 65% 55% at 50% -10%, rgba(29, 78, 216, 0.14), transparent);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+      --cta-bg: #09090b;
+      --cta-text: #ffffff;
+      --cta-muted: #a1a1aa;
+      --logo-pill: transparent;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --backdrop: rgba(9, 9, 11, 0.45);
+    }
+
+    /* ===== DARK THEME (BLACK + BLUE ACCENT) ===== */
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --bg-subtle: #0f0f12;
+      --surface: #121216;
+      --surface-elevated: #1a1a20;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --header-bg: rgba(9, 9, 11, 0.92);
+
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(59, 130, 246, 0.35);
+      --green: #22c55e;
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+
+      --grid-line: rgba(255, 255, 255, 0.045);
+      --hero-glow: radial-gradient(ellipse 65% 55% at 50% -10%, rgba(59, 130, 246, 0.22), transparent);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.6);
+      --cta-bg: #121216;
+      --cta-text: #fafafa;
+      --cta-muted: #a1a1aa;
+      --logo-pill: #ffffff;
+      --code-bg: #121216;
+      --code-text: #e4e4e7;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover { background: var(--surface-elevated); }
+
+    .btn-cta-light { background: #ffffff; color: #09090b; }
+    .btn-cta-light:hover { background: #e4e4e7; transform: translateY(-1px); }
+    .btn-cta-ghost { background: rgba(255, 255, 255, 0.08); color: #ffffff; border-color: rgba(255, 255, 255, 0.2); }
+    .btn-cta-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover { background: var(--surface-elevated); }
+
+    /* Centered 3-line Hamburger Button */
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle:hover { background: var(--surface-elevated); }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ===== HEADER & DROPDOWNS ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 6px;
+      border-radius: 8px;
+      background: var(--logo-pill);
+      transition: background-color 0.25s ease;
+    }
+
+    .logo-wrap img { height: 34px; width: auto; object-fit: contain; display: block; }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .nav-item { position: relative; flex-shrink: 0; }
+    .nav-item > a, .nav-item > button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 2px;
+      white-space: nowrap;
+    }
+
+    .nav-item > a:hover, .nav-item > button:hover { color: var(--text); }
+
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 18px;
+      z-index: 300;
+      white-space: normal;
+    }
+
+    .nav-item.open .dropdown-panel { display: block; }
+    .dropdown-services { width: 250px; }
+    .service-link { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; font-size: 0.88rem; color: var(--text); }
+    .service-link:hover { background: var(--surface-elevated); }
+    .service-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+    .dropdown-mega {
+      width: min(820px, calc(100vw - 48px));
+      left: -160px;
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .nav-item.open .dropdown-mega { display: grid; }
+    .mega-col-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .mega-link { display: block; padding: 6px 8px; border-radius: 8px; }
+    .mega-link:hover { background: var(--surface-elevated); }
+    .mega-link strong { display: block; font-size: 0.86rem; color: var(--text); }
+    .mega-link span { display: block; font-size: 0.76rem; color: var(--text-muted); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* ===== LEFT SLIDE-OVER MOBILE DRAWER ===== */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 340;
+      background: var(--backdrop);
+      backdrop-filter: blur(2px);
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 350;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 18px 20px 28px;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.24s ease;
+    }
+
+    .mobile-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .mobile-nav-link,
+    .mobile-acc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mobile-sub {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 0 12px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-acc.open .mobile-sub { display: flex; }
+
+    .mobile-sub a {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .mobile-sub a:hover { background: var(--surface-elevated); color: var(--text); }
+
+    .mobile-drawer-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .mobile-drawer-actions .btn { flex: 1; }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 68px 0 76px;
+      background-image:
+        var(--hero-glow),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 44px; align-items: start; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+
+    .hero h1 { font-size: clamp(2.35rem, 4.4vw, 3.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; margin-bottom: 16px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 540px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+
+    .hero-metrics { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .metric strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.32rem; font-weight: 800; color: var(--accent); }
+    .metric span { font-size: 0.82rem; color: var(--text-muted); }
+
+    .hero-right { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ===== LIVE SMS PREVIEW CARD ===== */
+    .preview-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-muted); }
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); display: block; }
+    .preview-body { padding: 20px; }
+    .field-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .field-input, .field-textarea { width: 100%; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; color: var(--text); font-family: inherit; font-size: 0.9rem; margin-bottom: 12px; outline: none; }
+    .field-input:focus, .field-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .field-textarea { resize: none; height: 70px; }
+    .field-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 500; color: var(--accent); margin: -4px 0 14px; }
+    .phone-frame { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
+    .phone-head { display: flex; align-items: center; gap: 10px; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 0.83rem; font-weight: 700; }
+    .phone-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 0.72rem; font-weight: 800; }
+    .sms-bubble { background: var(--surface); border: 1px solid var(--border); border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: 0.88rem; box-shadow: var(--shadow-sm); word-wrap: break-word; }
+
+    /* ===== COLLAGE + CAMPAIGN STATUS ===== */
+    .collage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .promo-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-sm); }
+    .promo-tile strong { display: block; font-size: 0.88rem; margin-bottom: 4px; }
+    .promo-tile span { font-size: 0.78rem; color: var(--text-muted); }
+
+    .status-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: var(--shadow-sm); }
+    .status-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .status-metrics { display: flex; gap: 22px; }
+    .status-metrics strong { display: block; font-size: 0.98rem; color: var(--accent); }
+    .status-metrics span { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* ===== NETWORK STRIP ===== */
+    .trust-strip { border-bottom: 1px solid var(--border); background: var(--bg-subtle); padding: 16px 0; }
+    .trust-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 0.86rem; color: var(--text-muted); }
+    .network-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .network-pill { padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 0.8rem; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 86px 0; }
+    .section-alt { background: var(--bg-subtle); border-bottom: 1px solid var(--border); }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 50px; }
+    .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px; }
+    .section-head h2 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .section-head p { color: var(--text-muted); font-size: 1.02rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent-border); box-shadow: var(--shadow-sm); }
+    .icon-box { width: 42px; height: 42px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); display: grid; place-items: center; margin-bottom: 16px; }
+    .card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--text-muted); }
+
+    .step-badge { width: 34px; height: 34px; border-radius: 9px; background: var(--text); color: var(--bg); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.92rem; display: grid; place-items: center; margin-bottom: 16px; }
+
+    /* ===== INDUSTRY TABS ===== */
+    .industry-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .tab-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .tab-btn.active, .tab-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .industry-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 30px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; box-shadow: var(--shadow-sm); }
+    .sample-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .sample-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+
+    /* ===== CALCULATOR & PRICING ===== */
+    .calc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 30px; margin-bottom: 34px; box-shadow: var(--shadow-sm); }
+    .calc-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; }
+    .calc-title h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 4px; }
+    .calc-title p { font-size: 0.9rem; color: var(--text-muted); }
+    .calc-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .preset-btn.active, .preset-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .calc-slider-row { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .sms-slider { flex: 1; accent-color: var(--accent); height: 8px; cursor: pointer; }
+    .sms-number-input { width: 136px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.95rem; text-align: right; }
+    .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 18px; border-top: 1px solid var(--border); align-items: center; }
+    .calc-stat strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.42rem; font-weight: 800; }
+    .calc-stat span { font-size: 0.82rem; color: var(--text-muted); }
+    .calc-action { display: flex; justify-content: flex-end; }
+
+    .pricing-card { display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .pricing-card.featured { border-color: var(--accent); box-shadow: 0 12px 36px rgba(29, 78, 216, 0.14); }
+    .popular-tag { position: absolute; top: -12px; right: 20px; background: var(--accent); color: #ffffff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; }
+    .plan-name { font-size: 0.88rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+    .price-amount { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+    .price-unit { font-size: 0.86rem; color: var(--text-muted); }
+    .plan-desc { font-size: 0.89rem; color: var(--text-muted); margin-bottom: 18px; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; font-size: 0.89rem; }
+    .plan-features li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .pricing-note { text-align: center; margin-top: 26px; font-size: 0.88rem; color: var(--text-muted); }
+
+    /* ===== API SECTION ===== */
+    .api-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: center; }
+    .api-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 18px 0 22px; color: var(--text-muted); font-size: 0.94rem; }
+    .api-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .code-card { background: var(--code-bg); color: var(--code-text); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-lg); }
+    .code-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; color: #94a3b8; }
+    .copy-btn { padding: 5px 11px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #ffffff; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    pre { padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.6; overflow-x: auto; }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-item.open { border-color: var(--accent-border); }
+    .faq-trigger { width: 100%; background: transparent; border: none; color: var(--text); padding: 20px 24px; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+    .faq-icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--surface-elevated); display: grid; place-items: center; font-size: 1.1rem; transition: transform 0.25s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--accent-soft); color: var(--accent); }
+    .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s ease; }
+    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel-inner { overflow: hidden; }
+    .faq-answer { padding: 0 24px 20px; color: var(--text-muted); font-size: 0.94rem; }
+
+    /* ===== CTA & FOOTER ===== */
+    .cta-wrap { padding: 20px 0 92px; }
+    .cta-box { background: var(--cta-bg); border: 1px solid var(--border); border-radius: 24px; padding: 66px 36px; text-align: center; color: var(--cta-text); box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+    .cta-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.25), transparent 60%); pointer-events: none; }
+    .cta-box h2 { position: relative; font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 800; margin-bottom: 12px; }
+    .cta-box p { position: relative; color: var(--cta-muted); font-size: 1.05rem; max-width: 540px; margin: 0 auto 28px; }
+    .cta-actions { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    footer { border-top: 1px solid var(--border); background: var(--bg-subtle); padding: 36px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 0.88rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 22px; }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 250;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.35);
+    }
+
+    @media (max-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .nav-menu { display: none; }
+      .menu-toggle { display: flex; }
+    }
+    @media (max-width: 920px) {
+      .hero-grid, .grid-3, .industry-panel, .api-grid, .calc-results, .collage-grid { grid-template-columns: 1fr; }
+      .calc-action { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) { .grid-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .container { padding: 0 14px; }
+      .brand { font-size: 0.84rem; gap: 6px; }
+      .btn { padding: 9px 12px; font-size: 0.82rem; }
+      .nav-actions .btn-outline { display: none; }
+      .whatsapp-label { display: none; }
+      .whatsapp-float { width: 56px; height: 56px; padding: 0; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand-left">
+        <button id="mobileMenuBtn" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a href="#" class="brand">
+          <span class="logo-wrap" id="logoWrap">
+            <img src="./assets/logo.png" alt="" onerror="document.getElementById('logoWrap').style.display='none';" />
+          </span>
+          <span>ALLIES INVESTORS TANZANIA</span>
+        </a>
+      </div>
+
+      <nav class="nav-menu" aria-label="Primary">
+        <div class="nav-item"><a href="#features">Features</a></div>
+
+        <div class="nav-item" data-dropdown>
+          <button type="button" aria-expanded="false">Solutions &#9662;</button>
+          <div class="dropdown-panel dropdown-mega">
+            <div>
+              <div class="mega-col-title">Universal Essentials</div>
+              <a class="mega-link" href="#api"><strong>OTP &amp; Security</strong><span>Verification &amp; login alerts</span></a>
+              <a class="mega-link" href="#workflow"><strong>Reminders &amp; Alerts</strong><span>Automated customer notices</span></a>
+              <a class="mega-link" href="#features"><strong>Broadcasts</strong><span>Reach groups in one click</span></a>
+            </div>
+            <div>
+              <div class="mega-col-title">Business &amp; Commerce</div>
+              <a class="mega-link" href="#industries"><strong>Retail &amp; E-Commerce</strong><span>Order &amp; promo updates</span></a>
+              <a class="mega-link" href="#industries"><strong>SACCOs &amp; Finance</strong><span>Statements &amp; repayments</span></a>
+              <a class="mega-link" href="#industries"><strong>Schools &amp; Colleges</strong><span>Term &amp; fee reminders</span></a>
+            </div>
+            <div>
+              <div class="mega-col-title">Marketing &amp; Events</div>
+              <a class="mega-link" href="#industries"><strong>Promotional Campaigns</strong><span>Flash sales &amp; launches</span></a>
+              <a class="mega-link" href="#industries"><strong>Event Management</strong><span>Tickets &amp; venue alerts</span></a>
+              <a class="mega-link" href="#pricing"><strong>Volume Estimator</strong><span>Calculate campaign cost</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item" data-dropdown>
+          <button type="button" aria-expanded="false">Services &#9662;</button>
+          <div class="dropdown-panel dropdown-services">
+            <a class="service-link" href="#features"><span class="service-dot"></span>Quick &amp; Group SMS</a>
+            <a class="service-link" href="#features"><span class="service-dot"></span>CSV / Excel File SMS</a>
+            <a class="service-link" href="#features"><span class="service-dot"></span>Scheduled Campaigns</a>
+            <a class="service-link" href="#api"><span class="service-dot"></span>Developer API</a>
+          </div>
+        </div>
+
+        <div class="nav-item"><a href="#workflow">How It Works</a></div>
+        <div class="nav-item"><a href="#pricing">Pricing</a></div>
+        <div class="nav-item"><a href="#faq">FAQ</a></div>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark or light theme" title="Switch Theme">
+          <svg id="iconSun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg id="iconMoon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="https://bulksmspro.co.tz" class="btn btn-outline">Login</a>
+        <a href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Slide-Over Mobile Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <a href="#" class="brand">
+        <span class="logo-wrap" id="drawerLogoWrap">
+          <img src="./assets/logo.png" alt="" onerror="document.getElementById('drawerLogoWrap').style.display='none';" />
+        </span>
+        <span>ALLIES INVESTORS TANZANIA</span>
+      </a>
+      <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Close navigation menu">&times;</button>
+    </div>
+
+    <a class="mobile-nav-link" href="#features">Features</a>
+
+    <div class="mobile-acc">
+      <button class="mobile-acc-btn" type="button" aria-expanded="false">Solutions <span>+</span></button>
+      <div class="mobile-sub">
+        <a href="#api">OTP &amp; Security</a>
+        <a href="#workflow">Reminders &amp; Alerts</a>
+        <a href="#features">Broadcasts</a>
+        <a href="#industries">Retail &amp; E-Commerce</a>
+        <a href="#industries">SACCOs &amp; Finance</a>
+        <a href="#industries">Schools &amp; Colleges</a>
+        <a href="#industries">Promotional Campaigns</a>
+        <a href="#industries">Event Management</a>
+        <a href="#pricing">Volume Estimator</a>
+      </div>
+    </div>
+
+    <div class="mobile-acc">
+      <button class="mobile-acc-btn" type="button" aria-expanded="false">Services <span>+</span></button>
+      <div class="mobile-sub">
+        <a href="#features">Quick &amp; Group SMS</a>
+        <a href="#features">CSV / Excel File SMS</a>
+        <a href="#features">Scheduled Campaigns</a>
+        <a href="#api">Developer API</a>
+      </div>
+    </div>
+
+    <a class="mobile-nav-link" href="#workflow">How It Works</a>
+    <a class="mobile-nav-link" href="#pricing">Pricing</a>
+    <a class="mobile-nav-link" href="#faq">FAQ</a>
+
+    <div class="mobile-drawer-actions">
+      <a href="https://bulksmspro.co.tz" class="btn btn-outline">Login</a>
+      <a href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk" class="btn btn-primary">Register</a>
+    </div>
+  </aside>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          Allies Investors Tanzania &bull; Bulk SMS
+        </div>
+        <h1>Send Bulk SMS with <span>Speed &amp; Precision.</span></h1>
+        <p>
+          Trusted, fast, and affordable messaging for Tanzanian businesses, schools, SACCOs, and organizations. Send Quick SMS, Group broadcasts, CSV uploads, or API alerts with live mobile previews.
+        </p>
+        <div class="hero-cta">
+          <a href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk" class="btn btn-primary">Get Free SMS &rarr;</a>
+          <a href="#pricing" class="btn btn-outline">See Pricing</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric"><strong>9,000+</strong><span>Business Users</span></div>
+          <div class="metric"><strong>5,000+</strong><span>Happy Companies</span></div>
+          <div class="metric"><strong>99.4%</strong><span>Delivery Rate</span></div>
+          <div class="metric"><strong>2018</strong><span>Trusted Since</span></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- Interactive Live SMS Preview -->
+        <div class="preview-card">
+          <div class="preview-top">
+            <span>LIVE SMS COMPOSER</span>
+            <div class="window-dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="preview-body">
+            <label class="field-label" for="senderInput">Sender Name</label>
+            <input id="senderInput" class="field-input" type="text" value="ALLIES INV" maxlength="11" />
+
+            <label class="field-label" for="messageInput">Message Content (Try typing)</label>
+            <textarea id="messageInput" class="field-textarea">You're welcome to Allies Investors Tanzania</textarea>
+
+            <div class="field-meta">
+              <span id="smsCount">1 SMS Credit (160 chars/SMS)</span>
+              <span id="charCount">43 chars</span>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-head">
+                <div class="phone-avatar" id="avatarText">AI</div>
+                <span id="previewSender">ALLIES INV</span>
+              </div>
+              <div class="sms-bubble" id="previewBubble">
+                You're welcome to Allies Investors Tanzania
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="collage-grid">
+          <div class="promo-tile">
+            <strong>Attention Corporates</strong>
+            <span>Direct customer reach without data delays.</span>
+          </div>
+          <div class="promo-tile">
+            <strong>CSV / Excel Ready</strong>
+            <span>Upload lists &amp; skip duplicate numbers.</span>
+          </div>
+          <div class="promo-tile">
+            <strong>Quick &amp; Immediate</strong>
+            <span>Instant dispatch or scheduled queues.</span>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <div class="status-label">Campaign Status</div>
+          <div class="status-metrics">
+            <div><strong>&gt;10M</strong><span>Sent Monthly</span></div>
+            <div><strong>98.4%</strong><span>Response Rate</span></div>
+            <div><strong>2.3s</strong><span>Avg Delivery</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Network Strip -->
+  <div class="trust-strip">
+    <div class="container trust-inner">
+      <strong>Local Tanzania Carrier Reach:</strong>
+      <div class="network-pills">
+        <span class="network-pill">Vodacom</span>
+        <span class="network-pill">Airtel</span>
+        <span class="network-pill">Yas</span>
+        <span class="network-pill">Halotel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>Built for High-Impact Campaigns</h2>
+        <p>Duplicate protection, spreadsheet uploads, scheduled sends, and real-time analytics in one dashboard.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <h3>Quick SMS &amp; Duplicate Guard</h3>
+          <p>Reach +255 numbers in seconds while filtering repeated entries before spending credits.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+          <h3>Group SMS &amp; Contacts</h3>
+          <p>Organize customers, students, or event guests into groups and broadcast in one click.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+          <h3>File SMS Upload</h3>
+          <p>Import Excel or CSV spreadsheets effortlessly and send thousands of messages automatically.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+          <h3>Live Mobile Preview</h3>
+          <p>Verify exactly how your Sender ID and message look on a smartphone before dispatch.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+          <h3>Schedule Campaigns</h3>
+          <p>Queue promotions, alerts, and reminders ahead of time to deliver at the right moment.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+          <h3>Delivery Analytics</h3>
+          <p>Monitor delivered vs. undelivered messages, credit balances, and reports in real time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>From Sign-Up to Sent in 3 Steps</h2>
+        <p>Simple, intuitive workflow designed so you can launch campaigns in minutes.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="step-badge">1</div><h3>Choose Sending Method</h3><p>Pick Quick SMS, Group SMS, File SMS, Google Contacts, or Broadcast inside your portal.</p></div>
+        <div class="card"><div class="step-badge">2</div><h3>Compose &amp; Preview</h3><p>Enter phone numbers, choose your verified Sender Name, write your message, and preview it live.</p></div>
+        <div class="card"><div class="step-badge">3</div><h3>Confirm &amp; Dispatch</h3><p>Check receiver count, character length, and credits—then click <strong>Send Instantly</strong>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section id="industries" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Use Cases</span>
+        <h2>Built for Every Sector in Tanzania</h2>
+        <p>Switch tabs to see how teams use SMS for higher response rates.</p>
+      </div>
+      <div class="industry-tabs">
+        <button type="button" class="tab-btn active" data-tab="retail">Retail &amp; Promos</button>
+        <button type="button" class="tab-btn" data-tab="schools">Schools &amp; Colleges</button>
+        <button type="button" class="tab-btn" data-tab="finance">SACCOs &amp; Fintech</button>
+        <button type="button" class="tab-btn" data-tab="events">Events &amp; Media</button>
+      </div>
+      <div class="industry-panel">
+        <div>
+          <h3 id="industryTitle" style="font-size:1.35rem; font-weight:800; margin-bottom:8px;">Flash Sales, Order Alerts &amp; Repeat Visits</h3>
+          <p id="industryDesc" style="color:var(--text-muted);">Notify customers across Tanzania about restocks, weekend discounts, and pickup readiness without relying on data.</p>
+        </div>
+        <div class="sample-box">
+          <div class="sample-label">Sample SMS Template</div>
+          <p id="industrySample" style="font-size:0.94rem; font-weight:500;">"ALLIES INV: Weekend restock is live! Show this SMS at checkout for 15% off today. Opt out: STOP."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & Volume Estimator -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Pay Less as Your Audience Grows</h2>
+        <p>Every credit unlocks automatic volume savings—no rigid lock-ins or hidden fees.</p>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-top">
+          <div class="calc-title">
+            <h3>Interactive Volume Estimator</h3>
+            <p>Slide to any campaign size and see your effective rate and estimated savings.</p>
+          </div>
+          <div class="calc-presets">
+            <button type="button" class="preset-btn" data-sms="2500">Small Campaign</button>
+            <button type="button" class="preset-btn active" data-sms="7500">Growth Blast</button>
+            <button type="button" class="preset-btn" data-sms="18000">Multi-Branch</button>
+            <button type="button" class="preset-btn" data-sms="35000">High Volume</button>
+          </div>
+        </div>
+        <div class="calc-slider-row">
+          <input id="smsSlider" class="sms-slider" type="range" min="1" max="40000" step="1" value="7500" aria-label="SMS quantity slider" />
+          <input id="smsInput" class="sms-number-input" type="number" min="1" max="40000" value="7500" aria-label="SMS quantity" />
+        </div>
+        <div class="calc-results">
+          <div class="calc-stat"><span id="calcTierLabel">Campaign Pro &bull; ~21% off base</span><strong id="calcRate">TZS 15.5 / SMS</strong></div>
+          <div class="calc-stat"><span id="calcSavings">Saves ~TZS 30,000 vs base</span><strong id="calcTotal">TZS 116,250</strong></div>
+          <div class="calc-action"><a id="calcOrderBtn" href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk" class="btn btn-primary">Lock In This Rate</a></div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card pricing-card">
+          <div>
+            <div class="plan-name">Pay-As-You-Go</div>
+            <div class="price-row"><span class="price-amount">TZS 19.5</span><span class="price-unit">/ SMS</span></div>
+            <p class="plan-desc">Standard entry rate for testing campaigns, OTPs, and local alerts.</p>
+            <ul class="plan-features"><li>Quick SMS &amp; Group SMS</li><li>Live mobile preview</li><li>Delivery status reports</li><li>Credits never expire</li></ul>
+          </div>
+          <a href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk" class="btn btn-outline">Start Sending</a>
+        </div>
+
+        <div class="card pricing-card featured">
+          <span class="popular-tag">Save ~21%</span>
+          <div>
+            <div class="plan-name">Campaign Pro</div>
+            <div class="price-row"><span class="price-amount">TZS 15.5</span><span class="price-unit">/ SMS</span></div>
+            <p class="plan-desc">Automatic mid-volume discount for promos, schools, and events.</p>
+            <ul class="plan-features"><li>Everything in Pay-As-You-Go</li><li>CSV / Excel File SMS upload</li><li>Google Contacts sync</li><li>Scheduled campaigns</li></ul>
+          </div>
+          <a href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk" class="btn btn-primary">Unlock Rate</a>
+        </div>
+
+        <div class="card pricing-card">
+          <div>
+            <div class="plan-name">Brand Scale</div>
+            <div class="price-row"><span class="price-amount">TZS 14.5</span><span class="price-unit">/ SMS</span></div>
+            <p class="plan-desc">Lower unit cost for SACCOs, agencies, and weekly customer updates.</p>
+            <ul class="plan-features"><li>Everything in Campaign Pro</li><li>Dedicated Sender ID support</li><li>Full delivery analytics</li><li>WhatsApp onboarding help</li></ul>
+          </div>
+          <a href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk" class="btn btn-outline">Unlock Rate</a>
+        </div>
+
+        <div class="card pricing-card">
+          <div>
+            <div class="plan-name">Bulk Partner</div>
+            <div class="price-row"><span class="price-amount">TZS 13.5</span><span class="price-unit">/ SMS</span></div>
+            <p class="plan-desc">Our sharpest per-message rate (~31% off base) for heavy dispatchers.</p>
+            <ul class="plan-features"><li>Maximum volume discount</li><li>API &amp; SMPP integration</li><li>Multi-branch team support</li><li>Priority WhatsApp support</li></ul>
+          </div>
+          <a href="https://wa.me/255769567263?text=Hello%20Allies%20Investors%20Tanzania%2C%20I%20would%20like%20to%20activate%20the%20Bulk%20Partner%20SMS%20rate." target="_blank" rel="noopener noreferrer" class="btn btn-outline">Talk on WhatsApp</a>
+        </div>
+      </div>
+
+      <p class="pricing-note">
+        Rates apply automatically based on total credits loaded at checkout. <a href="https://wa.me/255769567263?text=Hello%20Allies%20Investors%20Tanzania%2C%20I%20need%20a%20custom%20SMS%20volume%20quote." target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">Request custom routing</a> for massive broadcasts.
+      </p>
+    </div>
+  </section>
+
+  <!-- Developer API -->
+  <section id="api" class="section-alt">
+    <div class="container api-grid">
+      <div>
+        <span class="eyebrow">Developer Ready</span>
+        <h2>Automate SMS from Your Apps</h2>
+        <p style="color:var(--text-muted);">Connect portals, booking forms, fee reminders, or payment confirmations using API credentials inside your dashboard.</p>
+        <ul class="api-list">
+          <li>Trigger OTPs, receipts, and status alerts automatically</li>
+          <li>Pair programmatic sends with manual portal campaigns</li>
+          <li>Track delivery outcomes alongside your web history</li>
+        </ul>
+        <a href="https://bulksmspro.co.tz" class="btn btn-outline">Open Portal &amp; API Keys</a>
+      </div>
+      <div class="code-card">
+        <div class="code-top"><span>POST /api/sms/send (example)</span><button type="button" id="copyCodeBtn" class="copy-btn">Copy</button></div>
+        <pre id="apiSnippet">curl -X POST https://bulksmspro.co.tz/api/sms/send \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sender_id": "ALLIES INV",
+    "to": ["255769567263"],
+    "message": "Payment confirmed. Thank you!"
+  }'</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common Questions Answered</h2>
+        <p>Everything you need to know about sending bulk SMS in Tanzania.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-trigger" type="button" aria-expanded="true"><span>How is one SMS credit calculated?</span><span class="faq-icon">+</span></button>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">Standard SMS messages count <strong>160 characters</strong> (including spaces and punctuation) as 1 SMS credit. Longer messages split into multipart segments, and the preview shows your count before dispatch.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false"><span>Can I use my own Sender Name (Alpha ID)?</span><span class="faq-icon">+</span></button>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">Yes. After registering in the portal, you can request and manage verified Sender Names (typically up to 11 characters) so recipients immediately recognize your brand.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false"><span>Which contact formats are supported for bulk sending?</span><span class="faq-icon">+</span></button>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">Use Quick SMS for direct numbers, saved groups, File SMS for spreadsheets, or Google Contacts. Formatting numbers with <strong>+255</strong> helps avoid delivery errors.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false"><span>Can I schedule messages or review them before dispatch?</span><span class="faq-icon">+</span></button>
+          <div class="faq-panel"><div class="faq-panel-inner"><p class="faq-answer">Yes. The preview modal summarizes receivers, character counts, and credit balances before you click Send Instantly or schedule campaigns for later.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="start" class="cta-wrap">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Stop Guessing. Start Connecting.</h2>
+        <p>Create your Allies Investors Tanzania Bulk SMS account today and reach your audience instantly.</p>
+        <div class="cta-actions">
+          <a href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk" class="btn btn-cta-light">Register Now</a>
+          <a href="https://bulksmspro.co.tz" class="btn btn-cta-ghost">Login to Portal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Allies Investors Tanzania. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://bulksmspro.co.tz">Login</a>
+        <a href="https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk">Register</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="whatsapp-float" href="https://wa.me/255769567263?text=Hello%20Allies%20Investors%20Tanzania%2C%20I%20need%20help%20with%20Bulk%20SMS." target="_blank" rel="noopener noreferrer" aria-label="Chat with Allies Investors Tanzania on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zm-8.45 18.33h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="whatsapp-label">WhatsApp Support</span>
+  </a>
+
+  <script>
+    // Header Dropdowns
+    document.querySelectorAll('[data-dropdown] button').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const item = btn.closest('[data-dropdown]');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('[data-dropdown]').forEach(d => {
+          d.classList.remove('open');
+          d.querySelector('button').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('[data-dropdown]').forEach(d => {
+        d.classList.remove('open');
+        d.querySelector('button').setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Left Slide-Over Mobile Drawer
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+    function setMobileDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      drawerBackdrop.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    mobileMenuBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setMobileDrawer(!mobileDrawer.classList.contains('open'));
+    });
+
+    drawerCloseBtn.addEventListener('click', () => setMobileDrawer(false));
+    drawerBackdrop.addEventListener('click', () => setMobileDrawer(false));
+
+    document.querySelectorAll('.mobile-acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const acc = btn.closest('.mobile-acc');
+        const isOpen = acc.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.querySelector('span').textContent = isOpen ? '−' : '+';
+      });
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMobileDrawer(false));
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setMobileDrawer(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1120) setMobileDrawer(false);
+    });
+
+    // Theme Switcher
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('allies-theme', theme);
+      iconSun.style.display = theme === 'dark' ? 'block' : 'none';
+      iconMoon.style.display = theme === 'dark' ? 'none' : 'block';
+    }
+    applyTheme(localStorage.getItem('allies-theme') || 'light');
+    toggleBtn.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    // Live SMS Preview
+    const senderInput = document.getElementById('senderInput');
+    const messageInput = document.getElementById('messageInput');
+    const previewSender = document.getElementById('previewSender');
+    const previewBubble = document.getElementById('previewBubble');
+    const avatarText = document.getElementById('avatarText');
+    const charCount = document.getElementById('charCount');
+    const smsCount = document.getElementById('smsCount');
+    function updatePreview() {
+      const sender = senderInput.value.trim() || 'SENDER NAME';
+      const msg = messageInput.value;
+      const len = msg.length;
+      const credits = len === 0 ? 0 : Math.ceil(len / 160);
+      previewSender.textContent = sender;
+      previewBubble.textContent = msg || 'Your message preview will appear here.';
+      const initials = sender.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+      avatarText.textContent = initials || 'S';
+      charCount.textContent = `${len} char${len === 1 ? '' : 's'}`;
+      smsCount.textContent = `${credits} SMS Credit${credits === 1 ? '' : 's'} (160 chars/SMS)`;
+    }
+    senderInput.addEventListener('input', updatePreview);
+    messageInput.addEventListener('input', updatePreview);
+
+    // Industry Tabs
+    const industryData = {
+      retail: { title: 'Flash Sales, Order Alerts & Repeat Visits', desc: 'Notify customers across Tanzania about restocks, weekend discounts, and pickup readiness without relying on data.', sample: '"ALLIES INV: Weekend restock is live! Show this SMS at checkout for 15% off today. Opt out: STOP."' },
+      schools: { title: 'Term Reminders, Admissions & Parent Notices', desc: 'Send opening dates, fee deadlines, exam timetables, and emergency alerts straight to parents.', sample: '"ALLIES INV: Reminder—Term 1 registration closes Friday at 4:00 PM."' },
+      finance: { title: 'Loan Notices, Dividends & Security Alerts', desc: 'Deliver timely repayment reminders, meeting notices, and confirmations with clear Sender IDs.', sample: '"ALLIES INV: Your monthly member statement is ready in your portal."' },
+      events: { title: 'Ticket Drops, Lineups & Venue Updates', desc: 'Keep attendees informed with schedule changes, gate directions, and last-minute seat releases.', sample: '"ALLIES INV: Doors open at 5:00 PM sharp. Keep your ticket reference ready."' }
+    };
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const item = industryData[btn.dataset.tab];
+        document.getElementById('industryTitle').textContent = item.title;
+        document.getElementById('industryDesc').textContent = item.desc;
+        document.getElementById('industrySample').textContent = item.sample;
+      });
+    });
+
+    // Volume Estimator
+    const smsSlider = document.getElementById('smsSlider');
+    const smsInput = document.getElementById('smsInput');
+    const calcTierLabel = document.getElementById('calcTierLabel');
+    const calcRate = document.getElementById('calcRate');
+    const calcSavings = document.getElementById('calcSavings');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcOrderBtn = document.getElementById('calcOrderBtn');
+    const presetButtons = document.querySelectorAll('.preset-btn');
+    function getBundleTier(qty) {
+      if (qty <= 5000) return { name: 'Pay-As-You-Go', rate: 19.5 };
+      if (qty <= 10000) return { name: 'Campaign Pro', rate: 15.5 };
+      if (qty <= 25000) return { name: 'Brand Scale', rate: 14.5 };
+      return { name: 'Bulk Partner', rate: 13.5 };
+    }
+    function updateCalculator(rawQty) {
+      const qty = Math.min(40000, Math.max(1, Number(rawQty) || 1));
+      const tier = getBundleTier(qty);
+      const baseRate = 19.5;
+      const total = Math.round(qty * tier.rate);
+      const saved = Math.max(0, Math.round(qty * (baseRate - tier.rate)));
+      const discountPct = Math.round(((baseRate - tier.rate) / baseRate) * 100);
+      smsSlider.value = qty;
+      smsInput.value = qty;
+      calcTierLabel.textContent = discountPct > 0 ? `${tier.name} • ~${discountPct}% off base` : `${tier.name} • Base rate`;
+      calcRate.textContent = `TZS ${tier.rate.toFixed(1)} / SMS`;
+      calcTotal.textContent = `TZS ${total.toLocaleString('en-US')}`;
+      calcSavings.textContent = saved > 0 ? `Saves ~TZS ${saved.toLocaleString('en-US')} vs base` : 'Estimated Total';
+      if (qty > 25000) {
+        calcOrderBtn.textContent = 'Order on WhatsApp';
+        calcOrderBtn.href = `https://wa.me/255769567263?text=${encodeURIComponent(`Hello Allies Investors Tanzania, I want to activate the ${tier.name} SMS rate for ${qty.toLocaleString('en-US')} credits.`)}`;
+        calcOrderBtn.target = '_blank';
+        calcOrderBtn.rel = 'noopener noreferrer';
+      } else {
+        calcOrderBtn.textContent = 'Lock In This Rate';
+        calcOrderBtn.href = 'https://bulksmspro.co.tz/register?r=YWM5NDk3NzYtZjIwNi00MDBlLWEzYzktN2ViMGExZGQ4ZjBk';
+        calcOrderBtn.removeAttribute('target');
+        calcOrderBtn.removeAttribute('rel');
+      }
+      presetButtons.forEach(btn => btn.classList.toggle('active', Number(btn.dataset.sms) === qty));
+    }
+    smsSlider.addEventListener('input', e => updateCalculator(e.target.value));
+    smsInput.addEventListener('input', e => updateCalculator(e.target.value));
+    presetButtons.forEach(btn => btn.addEventListener('click', () => updateCalculator(btn.dataset.sms)));
+    updateCalculator(7500);
+
+    // Copy API Snippet
+    const copyCodeBtn = document.getElementById('copyCodeBtn');
+    const apiSnippet = document.getElementById('apiSnippet');
+    copyCodeBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(apiSnippet.textContent);
+        copyCodeBtn.textContent = 'Copied';
+        setTimeout(() => { copyCodeBtn.textContent = 'Copy'; }, 1600);
+      } catch {
+        copyCodeBtn.textContent = 'Select text';
+      }
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
